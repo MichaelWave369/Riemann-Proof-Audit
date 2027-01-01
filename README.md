@@ -16,6 +16,12 @@ The Vite/React frontend provides:
 - Offline/local JSON audit report viewer: drag a report onto the dashboard or select it from disk; the browser does not upload it
 - Copyable audit commands, provenance details, links, and a research methodology
 
+## Additional case: Langlands GL(n) (R02)
+
+The **Langlands** tab is a separate read-only profile for `constantterm/gln` at revision `2e2c0bfdd88e`. The original Riemann case, scanner, and source references remain intact. The MIT audit snapshot is historical and attributed; **this project has not performed any Langlands proof replay**.
+
+See [GL(n) intake instructions](tools/README.md#langlands-gln-read-only-intake-r02), [pinned case profile](profiles/gln.json), and [local R02 execution receipt](evidence/gln/R02.md). No external archive or Lean implementation is redistributed. The named-root partition is a work plan, not proof or complete dependency closure.
+
 ## Run locally
 
 Prerequisites: Node.js 22+ and npm.
@@ -26,7 +32,7 @@ npm run dev
 npm run build
 ```
 
-Vite is configured for the project-pages base path `/Riemann-Proof-Audit/`. The GitHub Pages workflow installs locked packages, builds `dist`, and deploys it on pushes to `main`.
+Vite is configured for the project-pages base path `/Riemann-Proof-Audit/`. The GitHub Pages workflow installs package dependencies, builds `dist`, and deploys it on pushes to `main`.
 
 **First deployment note:** In the repository's **Settings → Pages → Build and deployment**, choose **GitHub Actions** as the source if the workflow reports a Pages configuration error.
 

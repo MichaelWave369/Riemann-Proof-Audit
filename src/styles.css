@@ -5,3 +5,23 @@
 @media(max-width:1150px){.header-inner{padding:0 24px}.main-content{padding:60px 28px 90px}.site-footer{padding-left:28px;padding-right:28px}.desktop-nav button{padding:9px 8px}.hero-layout{gap:25px}.hero-copy h1{font-size:50px}.metric{padding:22px 17px}.metric-num{font-size:37px}.ledger-header,.ledger-row{grid-template-columns:90px minmax(180px,1fr) 165px 60px;gap:12px;padding-left:16px;padding-right:16px}}
 @media(max-width:820px){.desktop-nav{display:none;position:absolute;top:78px;left:0;right:0;background:#101d25;border-bottom:1px solid #37514e;padding:15px 25px;flex-direction:column;align-items:stretch;box-shadow:0 20px 25px #03090dcc}.desktop-nav.show{display:flex}.desktop-nav button{text-align:left;padding:12px}.mobile-menu{display:inline-grid;place-items:center}.ticker-inner{padding:0 25px}.ticker-inner>span{display:none}.hero-layout{grid-template-columns:1fr}.hero-copy h1{max-width:680px;font-size:clamp(38px,8vw,60px)}.math-card{max-width:570px}.metrics-grid{margin-top:50px;grid-template-columns:repeat(2,1fr)}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid #293843}.overview-bottom,.map-layout,.workbench-grid,.method-layout{grid-template-columns:1fr}.node-detail{position:relative;top:auto}.source-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:580px){.header-inner{padding:0 16px;min-height:68px}.brand-copy strong{font-size:12px}.brand-copy strong span{display:none}.brand-copy small{font-size:8px}.desktop-nav{top:68px}.ticker-inner{padding:0 17px;height:39px}.ticker-inner strong{font-size:9px}.ticker-inner div{gap:7px}.ticker-inner div span{display:none}.main-content{padding:46px 17px 72px}.hero-copy h1{font-size:42px;letter-spacing:-1.9px}.hero-desc{font-size:14px}.hero-actions{gap:9px}.primary-btn,.ghost-btn{width:100%}.math-card{min-height:0;padding:16px}.math-card svg{margin-top:1px;margin-bottom:0}.math-card-top{font-size:8px}.math-card-bottom{font-size:9px}.metric-num{font-size:34px}.metric-num span{font-size:8px;margin-left:5px}.metric{padding:20px 13px}.metric-title{font-size:11px}.glass-panel{padding:21px}.section-title{align-items:flex-start;flex-direction:column;gap:16px}.section-title h2{font-size:35px;letter-spacing:-1px}.filter-set{width:100%;justify-content:space-between}.ledger-header{display:none}.ledger-row{grid-template-columns:1fr 1fr;gap:12px}.ledger-description{grid-column:1/-1;grid-row:2}.ledger-row>div:nth-child(3){grid-column:2;grid-row:1;text-align:right}.ledger-source{grid-column:1/-1;grid-row:3}.map-node{padding:18px 14px;gap:12px}.node-body strong{font-size:17px}.node-detail h3{font-size:27px}.source-grid{grid-template-columns:1fr}.source-card{min-height:160px}.source-card strong{margin-top:10px}.footer-main,.footer-bottom{align-items:flex-start;flex-direction:column}.footer-links{gap:16px;flex-wrap:wrap}.site-footer{padding:30px 17px 16px}.report-panel{padding:20px}.hash-panel{padding:16px}.hash-panel code{font-size:10px}.method-aside{padding:25px}}
+
+/* Separate GL(n) evidence profile; existing Riemann views retain their layout. */
+.gln-status,.gln-card{padding:26px;min-width:0}
+.gln-status h3,.gln-card h3{margin:12px 0;font:600 24px 'Space Grotesk',sans-serif}
+.gln-status p,.gln-card p{color:var(--muted);font-size:14px}
+.gln-checks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.gln-checks span{padding:9px 3px;border-radius:4px;text-align:center;font-size:11px}
+.gln-checks .passed{color:#a3f0dd;background:#19453e;border:1px solid #397e6d}
+.gln-checks .pending{color:#e7bf77;background:#302a20;border:1px solid #6f5d3c}
+.gln-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.gln-metrics .metric{min-width:0;border:1px solid var(--edge);padding:20px}
+.gln-metrics .metric-num{font-size:clamp(23px,3vw,40px)}
+.gln-digests{display:grid;gap:7px;margin-top:22px}
+.gln-digests dt{color:var(--muted);font-size:11px}
+.gln-digests dd{margin:0;font-size:12px;overflow-wrap:anywhere;color:#a1cabf}
+.gln-command{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;background:#0b171f;border:1px solid #293e48;border-radius:6px;padding:14px}
+.gln-command code{flex:1;min-width:0;font-size:12px;overflow-wrap:anywhere}
+.gln-command button{padding:8px 10px;width:auto}
+@media(max-width:1050px) and (min-width:821px){.desktop-nav button{font-size:11px;padding:8px 6px}}
+@media(max-width:580px){.gln-checks{grid-template-columns:repeat(4,minmax(0,1fr))}.gln-metrics{grid-template-columns:1fr}.gln-status,.gln-card{padding:18px}}

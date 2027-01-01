@@ -74,3 +74,20 @@ The independent verification repo reports a very large resource footprint and is
 ## Legal and attribution
 
 This toolkit contains no redistributed Lean source from the submission. The author's public archive was published without an explicit license in the copies reviewed. Credit Alpöge and collaborators and avoid relicensing the original source.
+
+
+## Langlands GL(n) read-only intake (R02)
+
+This is a **separate** case, not a mode of the Alpöge scanner. Obtain just `comparator.json` and `Challenge.lean` from [the pinned upstream revision](https://github.com/constantterm/gln/tree/2e2c0bfdd88e). No full archive, export, Lean installation, download within the utility, or compilation is required. Raw bytes must be unchanged (including line endings).
+
+From the repository root:
+
+```bash
+python tools/audit_gln.py --comparator comparator.json --challenge Challenge.lean --out-plan plan.gln.json
+```
+
+The command emits a JSON receipt to stdout and writes a plan only at a previously nonexistent path. Omit `--out-plan` to produce a receipt without writing a file, or add `--plan path/to/prior/plan.gln.json` to check the exact original R01 plan bytes. On a mismatch or invalid input the tool exits 2 and emits BLOCKED, not a success receipt. This profile is fixed to the exact initial R01 plan (refined/bisected plans are out of scope).
+
+The utility verifies the two SHA-256 pins, parses the pinned comparator inventory, and regenerates the exact 89-batch R01 plan covering 3,858 unique named roots. The challenge is the statement template: text `sorry` matches (including possible comments/strings) are not a finding about the solution. `Results.All` is the solution module and has not been inspected. The shared export roots and 64-root batching policy are inherited from R01; exact root partition does **not** imply dependency closure, equivalent export declarations, trusted axiom use, successful compilation, kernel replay, or mathematical correctness.
+
+The [profile](../profiles/gln.json) records the pins and the separately attributed MIT snapshot as of 2026-12-31 23:42 UTC. The [execution receipt](../evidence/gln/R02.md) records what was actually done and what remains unverified. Never mix this receipt schema with an Alpöge audit report.

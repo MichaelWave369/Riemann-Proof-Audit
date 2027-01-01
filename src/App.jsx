@@ -6,6 +6,8 @@ import {
   Network, Radio, ScanSearch, ShieldCheck, X
 } from 'lucide-react';
 import { project, sources, proofNodes, evidence, stages } from './data.js';
+import GlnCase from './GlnCase.jsx';
+import gln from '../profiles/gln.json';
 
 const nav = [
   ['overview', 'Overview'],
@@ -13,6 +15,7 @@ const nav = [
   ['ledger', 'Evidence ledger'],
   ['workbench', 'Audit workbench'],
   ['method', 'Methodology'],
+  ['gln', 'Langlands'],
 ];
 
 function SourceLink({ id, children, className = '' }) {
@@ -191,8 +194,8 @@ export default function App() {
       <nav className={`desktop-nav ${mobileNav?'show':''}`} aria-label="Main navigation">{nav.map(([value,label])=><button key={value} className={tab===value?'active':''} onClick={()=>go(value)} aria-current={tab===value?'page':undefined}>{label}</button>)}</nav>
       <div className="header-controls"><a className="github-icon" href="https://github.com/MichaelWave369/Riemann-Proof-Audit" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository"><Github size={19}/></a><button className="mobile-menu" onClick={()=>setMobileNav(!mobileNav)} aria-label={mobileNav?'Close navigation':'Open navigation'} aria-expanded={mobileNav}>{mobileNav?<X size={20}/>:<Menu size={20}/>}</button></div>
     </div></header>
-    <div className="ticker"><div className="ticker-inner"><div><Radio size={13}/><span>RESEARCH STATUS</span><strong>INDEPENDENT VALIDATION NOT ESTABLISHED</strong></div><span>SNAPSHOT / {project.asOf}</span></div></div>
-    <main className="main-content" id="content">{tab==='overview'?<Overview go={go}/>:tab==='proof'?<ProofMap/>:tab==='ledger'?<Ledger/>:tab==='workbench'?<AuditWorkbench/>:<Methodology/>}</main>
+    <div className="ticker"><div className="ticker-inner"><div><Radio size={13}/><span>RESEARCH STATUS</span><strong>INDEPENDENT VALIDATION NOT ESTABLISHED</strong></div><span>SNAPSHOT / {tab==='gln'?gln.external_snapshot.as_of_utc.slice(0,10):project.asOf}</span></div></div>
+    <main className="main-content" id="content">{tab==='overview'?<Overview go={go}/>:tab==='proof'?<ProofMap/>:tab==='ledger'?<Ledger/>:tab==='workbench'?<AuditWorkbench/>:tab==='gln'?<GlnCase/>:<Methodology/>}</main>
     <footer className="site-footer"><div className="footer-main"><div className="footer-brand"><span className="brand-mark">Φ</span><div><strong>RIEMANN / OBSERVATORY</strong><span>Built for rigorous curiosity, not premature certainty.</span></div></div><div className="footer-links"><button onClick={()=>go('method')}>Methodology</button><button onClick={()=>go('ledger')}>Evidence ledger</button><a href="https://github.com/MichaelWave369/Riemann-Proof-Audit" target="_blank" rel="noopener noreferrer">View source <ArrowUpRight size={14}/></a></div></div><div className="footer-bottom"><span>© 2026 · An independent PHI369 Labs research initiative</span><span>NO CLAIM OF PROOF CERTIFICATION</span></div></footer>
   </div>;
 }
